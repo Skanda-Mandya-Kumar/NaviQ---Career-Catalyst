@@ -1,0 +1,14 @@
+[Unit]
+Description=NaviQ camera descriptions and Bluetooth speech
+
+[Service]
+Type=simple
+WorkingDirectory=%h/naviq/mpu
+EnvironmentFile=%h/.config/naviq/environment
+ExecStart=/usr/bin/python3 %h/naviq/mpu/naviq.py --interval 10
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target
